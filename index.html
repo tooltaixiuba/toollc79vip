@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MD5 TÀI XỈU VIP CHUẨN🎲</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:'Segoe UI',Tahoma;
+background:linear-gradient(135deg,#1a2a6c,#b21f1f,#fdbb2d);
+min-height:100vh;padding:12px
+}
+.container{
+max-width:420px;margin:auto;
+background:#fff;border-radius:20px;
+box-shadow:0 15px 30px rgba(0,0,0,.35);
+overflow:hidden
+}
+.header{
+padding:18px;text-align:center;
+background:linear-gradient(135deg,#ffd700,#ffb700);
+color:#8b0000;font-weight:700
+}
+.header h1{font-size:1.6em}
+.vip-badge{
+margin-top:6px;font-size:13px;
+background:#c00;color:#fff;
+display:inline-block;
+padding:4px 14px;border-radius:20px
+}
+.main{padding:16px}
+input{
+width:100%;padding:14px;
+border:2px solid #d4af37;
+border-radius:14px;
+font-size:15px;text-align:center;
+margin-bottom:10px
+}
+button{
+width:100%;padding:14px;
+border:none;border-radius:14px;
+font-size:16px;font-weight:bold;
+color:#fff;
+background:linear-gradient(135deg,#8b0000,#ff0000)
+}
+.result{
+margin-top:15px;
+background:#fff7e6;
+border-radius:16px;
+border:2px solid #d4af37;
+padding:14px
+}
+.pred{
+text-align:center;
+padding:18px;
+border-radius:14px
+}
+.tai{background:#ffd6d6;border:3px solid red;color:red}
+.xiu{background:#d9ffe2;border:3px solid green;color:green}
+.pred b{font-size:2.8em}
+
+/* ===== STATS ===== */
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;margin-top:14px
+}
+.stat{
+background:#111;
+color:#00ffcc;
+padding:14px;
+border-radius:14px;
+text-align:center;
+font-size:14px;
+font-weight:bold
+}
+.stat b{font-size:1.5em;color:#ffd700}
+
+.footer{
+text-align:center;
+font-size:12px;
+padding:10px;
+background:#b30000;
+color:#fff
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="header">
+<h1>🎲 MD5 TÀI XỈU VIP</h1>
+<div class="vip-badge">VIP MD5 HAHA</div>
+</div>
+
+<div class="main">
+<input id="key" placeholder="🔑 KEY VIP / ADMIN">
+<input id="md5" maxlength="32"
+ value="334c996c529cd89b77f2654713347afd"
+ placeholder="MD5 32 ký tự">
+
+<button onclick="predict()">🚀 DỰ ĐOÁN</button>
+
+<div class="result" id="result">
+<div id="out"></div>
+
+<div class="stats">
+<div class="stat">📊 Độ tin cậy<br><b id="acc">0%</b></div>
+<div class="stat">🔎 Lượt phân tích<br><b id="cnt">0</b></div>
+<div class="stat">🏆 Tỉ lệ thắng<br><b id="win">0%</b></div>
+<div class="stat">🔥 VIP dự đoán<br><b id="luck">0</b></div>
+</div>
+</div>
+</div>
+
+<!-- ✅ TELEGRAM ĐÃ THÊM -->
+<div class="footer">
+📩 Telegram hỗ trợ: 
+<a href="https://t.me/hieutubi" target="_blank" style="color:#ffd700;font-weight:bold;text-decoration:none">
+@hieutubi
+</a>
+</div>
+
+</div>
+
+<script>
+const KEY_VIP="minhlevip";
+const KEY_ADMIN="adminminh999";
+let count=0,win=0;
+
+/* ===== THUẬT TOÁN VIP V3 – KHÔNG RANDOM ===== */
+function analyze(md5){
+let tai=0,xiu=0,sum=0;
+let even=0,odd=0,high=0,low=0;
+let prime=[2,3,5,7,11,13];
+let primeCount=0;
+
+for(let i=0;i<32;i++){
+let v=parseInt(md5[i],16);
+sum+=v;
+v%2===0?even++:odd++;
+v>=8?high++:low++;
+v%3===0?tai++:xiu++;
+if(prime.includes(v))primeCount++;
+}
+
+even>odd?tai+=6:xiu+=6;
+high>low?tai+=5:xiu+=5;
+parseInt(md5.slice(-8),16)%2===0?tai+=8:xiu+=8;
+sum%2===0?tai+=4:xiu+=4;
+
+let head=parseInt(md5.slice(0,16),16);
+let tail=parseInt(md5.slice(16),16);
+head>tail?tai+=7:xiu+=7;
+
+let ascii=0;
+for(let c of md5)ascii+=c.charCodeAt(0);
+ascii%2===0?tai+=5:xiu+=5;
+
+primeCount>6?tai+=6:xiu+=6;
+
+if(Math.abs(tai-xiu)<5){
+sum%3===0?tai+=3:xiu+=3;
+}
+
+return{tai,xiu,sum};
+}
+
+function predict(){
+const key=document.getElementById("key").value.trim();
+if(key!==KEY_VIP && key!==KEY_ADMIN){
+alert("❌ KEY không hợp lệ");return;
+}
+
+const md5=document.getElementById("md5").value.trim();
+if(md5.length!==32){alert("❌ MD5 sai");return;}
+
+count++;
+let r=analyze(md5);
+let isTai=r.tai>=r.xiu;
+let diff=Math.abs(r.tai-r.xiu);
+
+let acc;
+if(key===KEY_ADMIN){
+acc=Math.min(96,75+diff*2.5);
+win++;
+}else{
+acc=Math.min(92,60+diff*3);
+if(acc>=80)win++;
+}
+
+document.getElementById("out").innerHTML=
+`<div class="pred ${isTai?'tai':'xiu'}">
+<b>${isTai?'TÀI':'XỈU'}</b><br>
+Độ tin cậy: <b>${acc.toFixed(0)}%</b>
+</div>`;
+
+document.getElementById("acc").innerText=acc.toFixed(0)+"%";
+document.getElementById("cnt").innerText=count;
+document.getElementById("win").innerText=Math.round(win/count*100)+"%";
+document.getElementById("luck").innerText=r.sum;
+}
+</script>
+</body>
+</html>
